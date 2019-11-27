@@ -1,20 +1,69 @@
+# Overview
+
+The main idea is it, to have something like a blackbox in the airplane. Log all significant events and display it like a paper logbook (not from the design point of view but from the principle point of view). But not all events can be added automatically like e.g. reefing the sail. This event have to be added "manually" and decorated with further information from the system like the current time, location etc. In this scenario it is possible that concurrent edits happen. If e.g. no internet is available and or the local signalk server isn't working the data e.g. reefing the sail should be stored locally on the client and synced when back online.
+
 # Actors
 
+In the system there are two categories of actors which communicates whith each other:
+
+* Server
+* Client
+
+<p align="center">
+  <img src="images/actors.png"/>
+</p>
+
+## Server
+
+One server is located on a ship and another at a remote location in the cloud. Currently, the following two servers that come into question (both supporting the SignalK format) are: [Artemis server](https://github.com/blackbox-dev/artemis-server) or [SignalK server node](https://github.com/SignalK/signalk-server-node). As storage mechanism, a influxDB will be used. Due to the fact that InfluxDB uses the timestamp as part of its Primary Key, merging between both servers could be done elegantly.
+
+#### Synchronisation
+
+* **Online:**
+Both servers sync their data starting by a time stamp of the last syncronisation save point. 
+
+* **Offline:**
+A message queue will be stored in case of going offline. When a connection is restored, the data will be synced with its counterpart. 
+
+#### When to write entry
+A specified time-interval will be determined (e.g. every 30m or 1h) where the server will automatically create a database entry with all available information from its database and write the important information to the logbook database. Some messages triggered by the system will also automatically create entries in the logbook database. 
 
 ## Client
 
+The client will be written in React or React native. 
 
+#### Synchronisation
+
+* **Online:**
+    * When both client and the server on the ship are online, the client will propagate the made changes immediately.
+    * When the client and only the remote server are online, the client will propagate the made changes immediately but to the remote server.
+    * When both servers are offline, made changes will have to be cached on the client-side and propagated as soon as one of the servers return online. See both cases above.
+* **Offline:**
+    * When the client is offline, made changes will also have to be cached on the client side. As soon as the client is online again. One of the three cases above apply. 
+
+
+#### User Interface / User Experience
+
+<p align="center">
+  <img src="images/logbook_mock.png"/>
+</p>
+
+The above image is a very simple mockup of how the logbook could look. The LogBook shows the occurrence of events in descending order. An automatic entry will be made by the server every (in this case hour) and manual entries can be made (via the '+' button) by the user at any given time.
+
+
+<p align="center">
+  <img src="images/event_reefing_mock.png"/>
+</p>
+
+The above image is an excerpt of how the user can enter a 'Reefing' event. As one can see, the user only has the ability to enter the reef number. However, the gps position, wind speed/direction, etc. are also important. These will be automatically added by the server.
+
+#### Offline first
+Using a known technology like GraphQL, (Apollo as client) together with caching of the queried information, to build an offline first approach. So that the user doesn't really have the feeling as being really offline, data for example the last three weeks, will be stored client-side, so that the user can still look at and edit his last entries. Older data entries will be download in the background if needed.
 
 # Record information
 
-TODO specify a list of information which will be recorded in the logbock
+TODO specify a list of information which will be recorded in the logbook CREATE TABLE
 
-# Offline first
+# Synchronisation conflicts
+In the case that two users edit the same entry at the same time and propogate their changes to the server, the server will choose the entry with the 'newer' timestamp. The other entry will be stored in a 'conflict' file for further review by the user(s). Only the changes made to the 'edited' field by the users could be different and cause conflicts.
 
-# Optimistic update
-
-# Replication
-
-# When to write entry
-
-TODO specify update interval and triggers to write into logbock
