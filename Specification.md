@@ -58,7 +58,9 @@ The above image is a very simple mockup of how the logbook could look. The LogBo
 The above image is an excerpt of how the user can enter a 'Reefing' event. As one can see, the user only has the ability to enter the reef number. However, the gps position, wind speed/direction, etc. are also important. These will be automatically added by the server.
 
 #### Offline first
-Using a known technology like GraphQL, (Apollo as client) together with caching of the queried information, to build an offline first approach. So that the user doesn't really have the feeling as being really offline, data for example the last three weeks, will be stored client-side, so that the user can still look at and edit his last entries. Older data entries will be download in the background if needed.
+An important aspect is to provide the end users with a consistent user experience when internet connectivity is slow or non-existent.
+
+To build an offline first approach, a known technology such as [GraphQL](https://graphql.org/) ([Apollo](https://www.apollographql.com/) as client) together with caching of the queried information will be used. To provide a consistent user experience ( data for e.g. the last three weeks) will be stored locally on the end user's device, so that the he/she can still look at and edit his last entries.
 
 # Record information
 
