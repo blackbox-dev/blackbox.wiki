@@ -64,7 +64,26 @@ To build an offline first approach, a known technology such as [GraphQL](https:/
 
 # Record information
 
-TODO specify a list of information which will be recorded in the logbook CREATE TABLE
+The following list of information will be recorded in the logbook table:
+
+| | Time | GPS | SoG | StW | Bearing | Depth | Air pressure | Wind direction/speed | Temperature | 
+| :-- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |  :---: |
+| Grounding | ✅ | ✅ | ✅ | ✅ |  ✅ | ✅ | ✅ | ✅ | ✅ |
+| Reefing | ✅ | ✅ | (✅) | (✅) |  (✅) | (✅) | ✅ | ✅ | ✅ |
+| Anchoring | ✅ | ✅ | ❌ | (✅) | ❌ | ✅ | ✅ | ✅ | ✅ |
+| Docking | ✅ | ✅ | ❌ | (✅) | ❌ | ✅ | ✅ | ✅ | ✅ |
+| Departing (ship) | ✅ | ✅ | ❌ | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ |
+| Arriving (crew) | ✅ | ✅ | ❌ | (✅) | ❌ | ✅ | ✅ | ✅ | ✅ |
+| MoB | ✅ | ✅ | ✅ | ✅ |  ✅ | ✅ | ✅ | ✅ | ✅ |
+| Fire | ✅ | ✅ | ✅ | ✅ |  ✅ | ✅ | ✅ | ✅ | ✅ |
+| Sinking | ✅ | ✅ | ✅ | ✅ |  ✅ | ✅ | ✅ | ✅ | ✅ |
+| Broken mast/rudder... | ✅ | ✅ | ✅ | ✅ |  ✅ | ✅ | ✅ | ✅ | ✅ |
+| Abandon ship | ✅ | ✅ | ✅ | ✅ |  ✅ | ✅ | ✅ | ✅ | ✅ |
+
+For recurring logging all data above is used.
+
+- SoG: Speed over Ground
+- StW: Speed through Water
 
 # Synchronisation conflicts
 In the case that two users edit the same entry at the same time and propogate their changes to the server, the server will choose the entry with the 'newer' timestamp. The other entry will be stored in a 'conflict' file for further review by the user(s). Only the changes made to the 'edited' field by the users could be different and cause conflicts.
