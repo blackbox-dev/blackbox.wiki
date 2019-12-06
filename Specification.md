@@ -77,13 +77,14 @@ The following list of information will be recorded in the logbook table:
 | MoB | ✅ | ✅ | ✅ | ✅ |  ✅ | ✅ | ✅ | ✅ | ✅ |
 | Fire | ✅ | ✅ | ✅ | ✅ |  ✅ | ✅ | ✅ | ✅ | ✅ |
 | Sinking | ✅ | ✅ | ✅ | ✅ |  ✅ | ✅ | ✅ | ✅ | ✅ |
-| Broken mast/rudder... | ✅ | ✅ | ✅ | ✅ |  ✅ | ✅ | ✅ | ✅ | ✅ |
 | Abandon ship | ✅ | ✅ | ✅ | ✅ |  ✅ | ✅ | ✅ | ✅ | ✅ |
+| Crew safety | ✅ | ✅ | ✅ | ✅ |  ✅ | ✅ | ✅ | ✅ | ✅ |
+| Health issues | ✅ | ✅ | ✅ | ✅ |  ✅ | ✅ | ✅ | ✅ | ✅ |
+| Equipment malfunctions/breakage | ✅ | ✅ | ✅ | ✅ |  ✅ | ✅ | ✅ | ✅ | ✅ |
+| Taking on fuel/water/provisions | ✅ | ✅ | ✅ | ✅ |  ✅ | ✅ | ✅ | ✅ | ✅ |
+| Fuel consumption | ✅ | ✅ | ✅ | ✅ |  ✅ | ✅ | ✅ | ✅ | ✅ |
 
 For recurring logging all data above is used.
-
-- SoG: Speed over Ground
-- StW: Speed through Water
 
 # Synchronisation conflicts
 In the case that two users edit the same entry at the same time and propogate their changes to the server, the server will choose the entry with the 'newer' timestamp. The other entry will be stored in a 'conflict' file for further review by the user(s). Only the changes made to the 'edited' field by the users could be different and cause conflicts.
