@@ -26,7 +26,7 @@ Both servers sync their data starting by a time stamp of the last syncronisation
 A message queue will be stored in case of going offline. When a connection is restored, the data will be synced with its counterpart. 
 
 #### When to write entry
-A specified time-interval will be determined (e.g. every 30m or 1h) where the server will automatically create a database entry with all available information from its database and write the important information to the logbook database. Some messages triggered by the system will also automatically create entries in the logbook database. 
+A specified time-interval will be determined (e.g. every 30m or 1h) where the server will automatically create a database entry with all available information from its database and write the important information to the logbook database. Some messages triggered by the system will also automatically create entries in the logbook database. In addition, all SignalK messages are stored in a file so that a backup of the system exists and also to be independent of a database. If the database is changed, all messages can simply be read in again and the system is in the same state again.
 
 ## Client
 
