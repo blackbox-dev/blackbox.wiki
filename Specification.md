@@ -30,7 +30,7 @@ A specified time-interval will be determined (e.g. every 30m or 1h) where the se
 
 ## Client
 
-The client will be written in React or React native. 
+The client will be written in React or React native. The client first receives the entries of a specified period of time, then he is informed of further entries via a web socket as long as the connection persists.
 
 #### Synchronisation
 
