@@ -2,7 +2,7 @@
 
 The timer is implemented as an handler in Artemis. It consumes messages with a key/path which contains `navigation.datetime` or `timer`. 
 
-Messages with `navigation.datetime` are used to for the actual timer as a counter. They will get sent every second from *TimeUpdater.java*  with the purpose of a system clock in Artemis.
+Messages with `navigation.datetime` are used to for the actual timer as a counter. They will get send every second from *TimeUpdater.java*  with the purpose of a system clock in Artemis.
 
 Keys with `timer` will get processed dependent on their key reference which are described below.
 
