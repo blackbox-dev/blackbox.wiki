@@ -20,8 +20,8 @@ Description:  start timer
 { 
     "setTimer": 60,
     "notification": {"state": "normal",
-    		  		 "message": "started timer",
-    		  		 "method": ["visual"] }
+    		  	      "message": "started timer",
+    		  	      "method": ["visual"] }
 }
 ```
 
@@ -40,8 +40,8 @@ Description: stop timer
 ```
 { 
     "notification": {"state": "normal",
-    		  		 "message": "do something",
-    		  		 "method": ["visual"] }
+    		  	      "message": "do something",
+    		  	      "method": ["visual"] }
 }
 ```
 
@@ -59,12 +59,12 @@ Description:  set a condition
 
 ```
 { 
-	"id": "12345",
+    "id": "12345",
     "timeValue": 30,
     "action" : "notification"
     "notification": {"state": "alarm",
-    		  		 "message": "do something"
-    		  		 "method": ["visual", "sound"] }
+    		  	      "message": "do something"
+    		  	      "method": ["visual", "sound"] }
 }
 ```
 
@@ -82,12 +82,12 @@ This message will set a condition for the timer. If the timer reaches `timeValue
 
 ```
 { 
-	"id": "98765",
+    "id": "98765",
     "timeValue": 0,
     "action" : "logbookEntry",
     "notification": {"state": "normal",
-    		  		 "message": "logbook entry"
-    		  		 "method": ["visual"] }
+    		  	      "message": "logbook entry"
+    		  	      "method": ["visual"] }
 }
 ```
 
@@ -101,13 +101,13 @@ Full delta Format message:
 
 ```
 { 
-	"id": "54321",
+    "id": "54321",
     "timeValue": 0,
     "action" : "setTimer",
     "setTimer": 120,
     "notification": {"state": "normal,
-    		  		 "message": "set timer"
-    		  		 "method": ["visual"] }
+    		  	      "message": "set timer"
+    		              "method": ["visual"] }
 }
 ```
 
@@ -125,10 +125,10 @@ Description: remove a condition with id
 
 ```
 {
-	"id": "12345",
+    "id": "12345",
     "notification": {"state": "normal",
-    		   		 "message": "do something"
-    		   		 "method": ["visual", "sound"] }
+    		   	      "message": "do something"
+    		   	      "method": ["visual", "sound"] }
 }
 ```
 
