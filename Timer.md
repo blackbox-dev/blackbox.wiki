@@ -12,46 +12,25 @@ Keys with `timer` will get processed dependent on their key reference which are 
 
 ### Key References with Examples
 
-#### /vessels/< RegExp >/timer/start
+#### /vessels/< RegExp >/timer/set
 
-Description:  start timer
+Description:  set timer
 
 ```
 { 
     "setTimer": 60,
-    "notification": {"state": "normal",
-    		  	      "message": "started timer",
-    		  	      "method": ["visual"] }
 }
 ```
 
 Example Message in Delta Format:
 
 ```
-{"context": "vessels.self","updates": [{"values": [{"path": "timer.start","value": {"setTimer": 60, "action": "notification", "notification": {"state": "normal","message": "started timer","method": ["sound"] }}}]}]}"}}]}]}
+{"context": "vessels.self","updates": [{"values": [{"path": "timer.start","value": {"setTimer": 60, }}]}]}"}}]}]}
 ```
 
-The property `setTimer` will set the timer on the given value in seconds. The timer will also be started. If a `notification` value exists a new notification message will get send to the system.
+The property `setTimer` will set the timer on the given value in seconds.
 
-#### /vessels/\<RegExp\>/timer/stop
 
-Description: stop timer
-
-```
-{ 
-    "notification": {"state": "normal",
-    		  	      "message": "do something",
-    		  	      "method": ["visual"] }
-}
-```
-
-Full delta Format message:
-
-```
-{"context": "vessels.self","updates": [{"values": [{"path": "timer.stop","value": {"notification": {"state": "normal","message": "stop timer,"method": ["sound"] }}}]}]}"}}]}]}
-```
-
-The timer will be stopped. If a `notification` value exists a new notification message will get send to the system.
 
 #### /vessels/\<RegExp\>/timer/condition/set
 
