@@ -28,7 +28,7 @@ Description:  start timer
 Example Message in Delta Format:
 
 ```
-{"context": "vessels.self","updates": [{"values": [{"path": "timer.start","value": {"timeValue": 60, "action": "notification", "notification": {"state": "normal","message": "started timer","method": ["sound"] }}}]}]}"}}]}]}
+{"context": "vessels.self","updates": [{"values": [{"path": "timer.start","value": {"setTimer": 60, "action": "notification", "notification": {"state": "normal","message": "started timer","method": ["sound"] }}}]}]}"}}]}]}
 ```
 
 The property `setTimer` will set the timer on the given value in seconds. The timer will also be started. If a `notification` value exists a new notification message will get send to the system.
