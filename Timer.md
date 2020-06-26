@@ -6,6 +6,7 @@ Messages with `navigation.datetime` are used to for the actual timer as a counte
 
 Keys with `timer` will get processed dependent on their key reference which are described below.
 
+Path of example message with normal signalK: Post `/signalk/v1/api`
 
 
 ------
