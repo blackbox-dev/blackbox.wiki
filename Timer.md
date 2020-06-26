@@ -25,7 +25,7 @@ Description:  set timer
 Example Message in Delta Format:
 
 ```
-{"context": "vessels.self","updates": [{"values": [{"path": "timer.start","value": {"setTimer": 60, }}]}]}"}}]}]}
+{"context":"vessels.self","updates":[{"values":[{"path": "timer.start","value":{"setTimer": 60}}]}]}
 ```
 
 The property `setTimer` will set the timer on the given value in seconds.
