@@ -37,7 +37,7 @@ initSession(
 to signal the `LogbookDbService` that the user has triggered an event and it is time to make an entry. An event message looks like the following:
 ```json
 {
-   value: {
+   "value": {
       "message": "grounding",
       "timestamp":"2020-05-22T15:19:10.622Z",
    }
