@@ -45,7 +45,7 @@ The logbook client will server as an interface between user and server. The user
   <img src="images/logbook_mock.png"/>
 </p>
 
-The above image is a very simple mockup of how the logbook could look. The LogBook shows the occurrence of events in descending order. An automatic entry will be made by the server every (in this case hour) and manual entries can be made (via the '+' button) by the user at any given time.
+The above image is a very simple mockup of how the logbook could look. The logbook shows the occurrence of events in descending order. An automatic entry will be made by the server every (in this case hour) and manual entries can be made (via the '+' button) by the user at any given time.
 
 
 <p align="center">
@@ -84,5 +84,5 @@ The following list of information will be recorded in the logbook table:
 For recurring logging all data above is used.
 
 # Synchronisation conflicts
-In the case that two users edit the same entry at the same time and propogate their changes to the server, the server will choose the entry with the 'newer' timestamp. The other entry will be stored in a 'conflict' file for further review by the user(s). Only the changes made to the 'edited' field by the users could be different and cause conflicts.
+In the case that two users edit the same entry at the same time and propagate their changes to the server, the server will choose the entry with the 'newer' timestamp. The other entry will be stored in a 'conflict' file for further review by the user(s). Only the changes made to the 'edited' field by the users could be different and cause conflicts.
 
