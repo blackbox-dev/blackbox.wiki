@@ -1,21 +1,19 @@
 # Overview
 
-The main idea is it, to have something like a blackbox in the airplane. Log all significant events and display it like a paper logbook (not from the design point of view but from the principle point of view). But not all events can be added automatically like e.g. reefing the sail. This event have to be added "manually" and decorated with further information from the system like the current time, location etc. In this scenario it is possible that concurrent edits happen. If e.g. no internet is available and or the local signalk server isn't working the data e.g. reefing the sail should be stored locally on the client and synced when back online.
+The main idea of the `blackbox` project to have something like a blackbox in the airplane. The goal is to log all significant events and display it like a paper logbook (not from the design point of view but from the principle point of view). However, not all events such as `reefing the sail` can be added automatically. This event has to be added "manually" and decorated with further information from the system like the `current time`, `location`, etc. In this scenario it is possible that concurrent edits happen. If e.g. no internet is available and or the local signalk server isn't working the data e.g. reefing the sail should be stored locally on the client and synced when back online.
 
 # Actors
 
 In the system there are two categories of actors which communicates whith each other:
-
-* Server
-* Client
+* **[Server](#Server)**
+* **[Client](#Client)**
 
 <p align="center">
   <img src="images/actors.png"/>
 </p>
 
 ## Server
-
-One server is located on a ship and another at a remote location in the cloud. Currently, the following two servers that come into question (both supporting the SignalK format) are: [Artemis server](https://github.com/blackbox-dev/artemis-server) or [SignalK server node](https://github.com/SignalK/signalk-server-node). As storage mechanism, a influxDB will be used. Due to the fact that InfluxDB uses the timestamp as part of its Primary Key, merging between both servers could be done elegantly.
+One server is located on the ship on a Raspberry Pi and another at a remote location in the cloud (Preferably Google Cloud). Currently, the following two servers that come into question (both supporting the SignalK format) are: [Artemis server](https://github.com/blackbox-dev/artemis-server) or [SignalK server node](https://github.com/SignalK/signalk-server-node). As storage mechanism, a influxDB will be used. Due to the fact that InfluxDB uses the timestamp as part of its Primary Key, merging between both servers could be done elegantly.
 
 #### Synchronisation
 
@@ -25,12 +23,11 @@ Both servers sync their data starting by a time stamp of the last syncronisation
 * **Offline:**
 A message queue will be stored in case of going offline. When a connection is restored, the data will be synced with its counterpart. 
 
-#### When to write entry
-A specified time-interval will be determined (e.g. every 30m or 1h) where the server will automatically create a database entry with all available information from its database and write the important information to the logbook database. Some messages triggered by the system will also automatically create entries in the logbook database. In addition, all SignalK messages are stored in a file so that a backup of the system exists and also to be independent of a database. If the database is changed, all messages can simply be read in again and the system is in the same state again.
+#### When to write logbook entry
+A specified time-interval will be determined (e.g. every 30m or 1h) where the server will automatically create a database entry, firstly retrieving relevant information from the vessels database, and secondly persisting the important information to the logbook database. Some messages triggered by the system will also automatically create entries in the logbook database. In addition, all SignalK messages are stored in a file so that a backup of the system exists and also to be independent of a database. If the database is changed, all messages can simply be read in again and the system is in the same state again.
 
 ## Client
-
-The client will be written in React or React native. The client first receives the entries of a specified period of time, then he is informed of further entries via a web socket as long as the connection persists.
+The logbook client will server as an interface between user and server. The user can trigger events such as `Engine On`, `MOB`, `FIRE`, etc. which will be sent to the server which then takes care of persisting the data. The client can then also retrieve the logbook entries from the server to be displayed to the user. 
 
 #### Synchronisation
 
