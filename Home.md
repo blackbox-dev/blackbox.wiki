@@ -1,1 +1,9 @@
-Welcome to the blackbox wiki!
+## Welcome to the blackbox wiki!
+This Wiki describes the work that has been done within the `blackbox` team project. The project started off with 4 master computer science students (now currently 3) at the HTWG Konstanz under the leadership of Professor Marco Boger. The project is also in cooperation with another Project which takes care of the client side PWA, also under supervision of Marco Boger. Within this Wiki one can find information about:
+* [The project's specification](https://github.com/blackbox-dev/blackbox/wiki/Specification)
+* [The logbook data model](https://github.com/blackbox-dev/blackbox/wiki/LogBook-Data-Model-Specification)
+* [How logbook events are handled](https://github.com/blackbox-dev/blackbox/wiki/LogBookHandler)
+* [An overview of the logbook database service](https://github.com/blackbox-dev/blackbox/wiki/LogbookDbService)
+* [Database synchronization between Raspberry Pi and Cloud Server](https://github.com/blackbox-dev/blackbox/wiki/Database-Synchronization)
+* [A description of the timer handler](https://github.com/blackbox-dev/blackbox/wiki/Timer)
+* [Docker setup](https://github.com/blackbox-dev/blackbox/wiki/Docker)
