@@ -23,7 +23,9 @@ logbookInfluxDB.saveToLogbook("auto", Util.getIsoTimeString());
 ```
 To above statement is enough to trigger a logbook auto entry. This will create an entry  with the current time like the following:
 ```shell
-TODO: insert example
+time                AWA                 AWS                COG               SOG               STW                TWA                 TWS                depth heading           posLat             posLong             type waterTemp windDirection
+----                ---                 ---                ---               ---               ---                ---                 ---                ----- -------           ------             -------             ---- --------- -------------
+1593370873252000000 -1.221730476674988  10.340335952885109 5.480333852513517 4.372778885548429 4.069256586433891  -1.6566400307530813 9.752649658395717  21.6  5.375614097369946 37.813233333333336 -122.4474           auto 289.15    3.823693821760436
 ``` 
 
 ## LogbookEventHandler
