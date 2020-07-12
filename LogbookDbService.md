@@ -18,7 +18,7 @@ public LogbookDbService() {
 }  
 ```
 The `username` and `password` needs to be changed :sweat_smile: 
-In order to persist data to the database, the `LogbookDbService` has a method called `saveToLogBook(String eventType)` which accepts a parameter of type `String`, being either `auto` or an event like `MOB`, `Fire`, `Grounding`, etc. See the [data model](https://github.com/blackbox-dev/blackbox/wiki/LogBook-Data-Model-Specification) for a full list of the events. This method is either called by our [`LogbookEventHandler]` or by our `[LogbookAutoHandler]`.
+In order to persist data to the database, the `LogbookDbService` has a method called `saveToLogBook(String eventType)` which accepts a parameter of type `String`, being either `auto` or an event like `MOB`, `Fire`, `Grounding`, etc. See the [data model](https://github.com/blackbox-dev/blackbox/wiki/LogBook-Data-Model-Specification) for a full list of the events. This method is either called by our `[LogbookEventHandler]()` or by our `[LogbookAutoHandler]()`.
 
 The service then first queries the `signalk vessels` database to retrieve the desired *(also see list of values in the data model specification)* values which will be used for our entry.
 Based on the `eventType` passed to the method, the entry with its desired information will be stored to the logbook database. Below are a few examples:
