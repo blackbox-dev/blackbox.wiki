@@ -50,7 +50,7 @@ Example `notification`:
 }
 ```
 
-Full delta Format message:
+Full delta format message:
 
 ```
 {"context": "vessels.self","updates": [{"values": [{"path": "timer.condition.conditionID.set","value": {onTimerValue": 30, "action": "notification", "notification": {"state": "alarm","message": "remind me of something","method": ["sound"] }}}]}]}
@@ -105,7 +105,7 @@ Full delta format message example:
 
 Description: remove a condition with id
 
-Full delta Format message:
+Full delta format message:
 
 ```
 {"context": "vessels.self","updates": [{"values": [{"path": "timer.condition.conditionID.delete","value": null]}]}
@@ -119,7 +119,7 @@ This message will remove a condition if it got previous set under the given id.
 
 ## Get timer related data from server
 
-Get date with endpoint `GET /signalk/v1/api/{path}`   
+Get data with endpoint `GET /signalk/v1/api/{path}`   
 
 Examples:
 
