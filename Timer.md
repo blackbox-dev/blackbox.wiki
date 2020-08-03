@@ -1,19 +1,16 @@
+The Timer is implemented in the Artemis server as an handler. It consumes messages with a key/path which contains `navigation.datetime` or `timer`.  The main point of the timer are *Conditions*. They can be defined to do an action when the timer reaches a specific value.
 
-
-The timer is implemented as an handler in Artemis. It consumes messages with a key/path which contains `navigation.datetime` or `timer`. 
-
-Messages with `navigation.datetime` are used to for the actual timer as a counter. They will get send every second from *TimeUpdater.java*  with the purpose of a system clock in Artemis.
+The Timer makes use of the messages with `navigation.datetime` which are mainly used for the system clock in Artemis. They will get send every second from *TimeUpdater.java*.
 
 Keys with `timer` will get processed dependent on their key reference which are described below.
 
-Path of example message with normal signalK: Post `/signalk/v1/api`
 
-
-------
 
 ## Key References with Examples
 
-### /vessels/< RegExp >/timer/set
+The example messages in delta format are designed for the  signalK endpoint *Post* `/signalk/v1/api` 
+
+### /vessels/\<RegExp>/timer/set
 
 Description: The property `setTimer` will set the timer on the given value in seconds.
 
@@ -31,18 +28,20 @@ Example Message in Delta Format:
 
 
 
-### /vessels/\<RegExp\>/timer/condition/set
+### /vessels/\<RegExp\>/timer/condition/\<ID>/set
 
 Description:  set a condition
 
-This message will set a condition for the timer. If the timer reaches `timeValue` the `action` will be performed. For now possible actions are `notification` ,`logbookEntry` and `setTimer`. It also needs a mandatory unique `id` for keeping track of all conditions such as deleting them. To update an existing condition just send a new condition message with the exact id and the new values.
+This message will set a condition for the timer. The ID in the path is necessary for keeping track of all conditions such as deleting them.   If the timer reaches `timeValue` the `action` will be performed. For now possible actions are `notification` ,`logbookEntry` and `setTimer`. To update an existing condition just send a new condition message with the exact Id and the new values.
 
 #### `notification` 
-will create a new notification message which will get send to the system. Example see above.
+
+will create a new notification message which will get send to the system when timer reaches *onTimerValue*. . 
+
 Example `notification`:
+
 ```
 { 
-    "id": "12345",
     "onTimerValue": 30,
     "action" : "notification"
     "notification": {"state": "alarm",
@@ -54,66 +53,128 @@ Example `notification`:
 Full delta Format message:
 
 ```
-
-{"context": "vessels.self","updates": [{"values": [{"path": "timer.condition.set","value": {"id": "12345", "onTimerValue": 30, "action": "notification", "notification": {"state": "normal","message": "remind me of something","method": ["sound"] }}}]}]}
+{"context": "vessels.self","updates": [{"values": [{"path": "timer.condition.conditionID.set","value": {onTimerValue": 30, "action": "notification", "notification": {"state": "alarm","message": "remind me of something","method": ["sound"] }}}]}]}
 ```
 
 
 
 #### `logbookEntry`
-will send a new message containing the path *logbook.auto*. _LogbookAutoHandler_ will receive this message and trigger a new logbook entry.
+
+will send a new message to initiate a loogbook entry when timer reaches *onTimerValue*. `LogbookAutoHandler` will receive this message and trigger a new logbook entry.
 
 Example `logbookEntry`:
-```
-{ 
-    "id": "98765",
-    "onTimerValue": 0,
-    "action" : "
-}
-```
-Full delta Format message:
 
 ```
-{"context": "vessels.self","updates": [{"values": [{"path": "timer.condition.set","value": {"id": "conditionLogbookEntryID", "onTimerValue": 0, "action": "setTimer", "setTimer": 15}}]}]}
+{ 
+    "onTimerValue": 0,
+    "action" : "logbookEntry"
+}
+```
+
+Full delta format message:
+
+```
+{"context": "vessels.self","updates": [{"values": [{"path": "timer.condition.conditionID.set","value": {"onTimerValue": 0, "action": "logbookEntry"}}]}]}
 
 ```
 
 
 #### `setTimer`
-will set the timer on the given value.
+
+will set the timer when timer reaches *onTimerValue* on the given value.
 
 Example`setTimer`:
+
 ```
 { 
-    "id": "conditionTimerID",
     "onTimerValue": 0,
     "action" : "setTimer",
     "setTimer" : 15
 }
 ```
 
-Full delta Format message:
+Full delta format message example:
 
 ```
-{"context": "vessels.self","updates": [{"values": [{"path": "timer.condition.set","value": {"id": "conditionTimerID", "onTimerValue": 0, "action": "setTimer", "setTimer": 15}}]}]}
+{"context": "vessels.self","updates": [{"values": [{"path": "timer.condition.conditionID.set","value": {"onTimerValue": 0, "action": "setTimer", "setTimer": 15}}]}]}
 ```
 
 
 
-### /vessels/\<RegExp\>/timer/condition/delete
+### /vessels/\<RegExp\>/timer/condition/\<ID>/delete
 
 Description: remove a condition with id
 
-```
-{
-    "id": "conditionTimerID",
-}
-```
-
 Full delta Format message:
 
 ```
-{"context": "vessels.self","updates": [{"values": [{"path": "timer.condition.delete","value": {"id": "conditionTimerID"}}]}]}
+{"context": "vessels.self","updates": [{"values": [{"path": "timer.condition.conditionID.delete","value": null]}]}
 ```
 
 This message will remove a condition if it got previous set under the given id. 
+
+------
+
+
+
+## Get timer related data from server
+
+Get date with endpoint `GET /signalk/v1/api/{path}`   
+
+Examples:
+
+- Get all timer related data: *path* = /vessels/self/timer
+- Get conditions: *path* = /vessels/self/timer/conditions
+- Get timer time: *path* = /vessels/self/timer/time
+- ...
+
+Default entries in database after server start:
+
+```
+{
+  "condition": {
+    "defaultSetTimer": {
+      "set": {
+        "value": {
+          "onTimerValue": 0,
+          "action": "setTimer",
+          "setTimer": 1800
+        },
+        "timestamp": "2020-08-03T11:23:56.587Z",
+        "$source": "self"
+      }
+    },
+    "defaultLogbookEntry": {
+      "set": {
+        "value": {
+          "onTimerValue": 0,
+          "action": "logbookEntry"
+        },
+        "timestamp": "2020-08-03T11:23:56.701Z",
+        "$source": "self"
+      }
+    }
+  },
+  "set": {
+    "value": {
+      "setTimer": 1800
+    },
+    "timestamp": "2020-08-03T11:23:56.850Z",
+    "$source": "self"
+  },
+  "time": {
+    "value": 1652,
+    "timestamp": "2020-08-03T11:26:24.352Z",
+    "$source": "self"
+  }
+}
+```
+
+Future Todo's: handler timer conditions deletes in the server. For example set value = null.
+
+### Helpful 
+
+Influx query to get all data related to timer:
+
+`SELECT * FROM vessels WHERE "skey" =~ /timer/ ORDER BY time DESC LIMIT 60`
+
