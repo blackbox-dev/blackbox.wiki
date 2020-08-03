@@ -28,8 +28,8 @@ docker build --tag blackbox:signalk -f docker/signalk/Dockerfile .
 docker build --tag blackbox:influxdb -f docker/influxdb/Dockerfile .
 docker pull telegraf
 ```
-while you are in the artemis-server directory.
-Afterwards you can start start all containers with:  
+while you are in the artemis-server directory.  
+Afterwards you can start all containers with:  
 ```
 docker-compose up
 ```
