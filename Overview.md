@@ -4,6 +4,4 @@ All this can be done in a progressive web app, if there is still time, Smartwatc
 
 In addition, there will be a SignalK server, which is decentralized in the Internet and via which one has permanent access to the last synchronized state of the logbook. If you are not in the vicinity of the local signalK server on the ship, entries can also be made via the remote or offline.
 
-We are just starting to integrate a CouchDB into the Artemis server because this database has its advantage in synchronization. Then we want to integrate PouchDB into the client to support an offline mode and start to implement the react components.
-
 If you have any ideas we would be very interested in your feedback. Much of what we have in mind already exists with SignalK but this application especially with the offline mode and the remote server doesn't exist or did we overlook something? Thanks in advance :slightly_smiling_face: .
