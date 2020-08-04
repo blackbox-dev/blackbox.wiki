@@ -4,32 +4,31 @@
 * Apache Maven 3+: https://maven.apache.org/download.cgi
 * Git: https://git-scm.com/book/en/v2/Getting-Started-Installing-Git
 
-If you want to use docker you also need:
+If docker is desired, one needs to also install:
 * Docker : https://docs.docker.com/desktop/
 * Docker-Compose : https://docs.docker.com/compose/install/
 
 ## Installation ##
-```
+```shell
 git clone https://github.com/blackbox-dev/artemis-server.git
 cd artemis-server
 sudo mvn clean install
 ```
-now you can either start signalk with:
+now one can either start the server with:
 ```
 mvn exec:exec
 ```
-or go on to the next topic and build docker containers.  
-notice that you need to have a running influxdb for signalk to work.
+or go on to the next section and build docker containers. **NB:** a running instance of influxdb is needed in order to run the server.
+
 ## Docker ##
-You can also run signalk, influxdb and telegraf via docker.\
-To build the docker images you have to run:
-```
+One can also run signalk, influxdb and telegraf via docker.\
+To build the docker images one has to build the following containers using the Docker files within the `artemis-server` directory:
+```shell
 docker build --tag blackbox:signalk -f docker/signalk/Dockerfile .
 docker build --tag blackbox:influxdb -f docker/influxdb/Dockerfile .
 docker pull telegraf
 ```
-while you are in the artemis-server directory.  
-Afterwards you can start all containers with:  
+Afterwards one can start all containers with a single command:  
 ```
 docker-compose up
 ```
@@ -64,9 +63,9 @@ setup /etc/telegraf/telegraf.conf with:
   max_body_size = "500MiB"
   max_line_size = "64KiB"
 ```
-and replace `urls` with the address of your raspberry or cloud server.  
+and replace `urls` with the address of a raspberry or cloud server.  
 Allow tcp/udp access to port 8086:  
 ```
 sudo ufw allow 8086/tcp
 ```
-Notice that telegraf also needs to be configured if you choose the automated installation.
+Notice that telegraf also needs to be configured if one wishes to automate the installation.
