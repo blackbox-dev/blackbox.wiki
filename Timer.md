@@ -1,14 +1,14 @@
-The Timer is implemented in the Artemis server as an handler. It consumes messages with a key/path which contains `navigation.datetime` or `timer`.  The main point of the timer are *Conditions*. They can be defined to do an action when the timer reaches a specific value.
+The Timer is implemented in the Artemis server as n handler. It consumes messages with a key/path which contains `navigation.datetime` or `timer`.  The main aspect of the timer are the *Conditions*. They can be defined to do an action when the timer reaches a specific value.
 
-The Timer makes use of the messages with `navigation.datetime` which are mainly used for the system clock in Artemis. They will get send every second from *TimeUpdater.java*.
+The Timer makes use of the messages with `navigation.datetime` which are mainly used for the system clock in Artemis. They are sent every second from *TimeUpdater.java*.
 
-Keys with `timer` will get processed dependent on their key reference which are described below.
+Keys with `timer` will get processed depending on their key reference which are described below.
 
 
 
 ## Key References with Examples
 
-The example messages in delta format are designed for the  signalK endpoint *Post* `/signalk/v1/api` 
+The example messages in delta format are designed for the  signalK endpoint *Post* `/signalk/v1/api`.
 
 ### /vessels/\<RegExp>/timer/set
 
@@ -36,7 +36,7 @@ This message will set a condition for the timer. The ID in the path is necessary
 
 #### `notification` 
 
-will create a new notification message which will get send to the system when timer reaches *onTimerValue*. . 
+Will create a new notification message which will get sent to the system when timer reaches *onTimerValue*.
 
 Example `notification`:
 
@@ -60,7 +60,7 @@ Full delta format message:
 
 #### `logbookEntry`
 
-will send a new message to initiate a loogbook entry when timer reaches *onTimerValue*. `LogbookAutoHandler` will receive this message and trigger a new logbook entry.
+Will send a new message to initiate a logbook entry when timer reaches *onTimerValue*. `LogbookAutoHandler` will receive this message and trigger a new logbook entry.
 
 Example `logbookEntry`:
 
@@ -81,7 +81,7 @@ Full delta format message:
 
 #### `setTimer`
 
-will set the timer when timer reaches *onTimerValue* on the given value.
+Will set the timer when timer reaches *onTimerValue* on the given value.
 
 Example`setTimer`:
 
@@ -111,7 +111,7 @@ Full delta format message:
 {"context": "vessels.self","updates": [{"values": [{"path": "timer.condition.conditionID.delete","value": null]}]}
 ```
 
-This message will remove a condition if it got previous set under the given id. 
+This message will remove a condition if it was previously set under the given id. 
 
 ------
 
@@ -128,7 +128,7 @@ Examples:
 - Get timer time: *path* = /vessels/self/timer/time
 - ...
 
-Default entries in database after server start:
+Default entries within the database after the server starts:
 
 ```
 {
@@ -170,7 +170,7 @@ Default entries in database after server start:
 }
 ```
 
-Future Todo's: handler timer conditions deletes in the server. For example set value = null.
+Future Todo's: delete handler timer conditions in the server. For example set value = null.
 
 ### Helpful 
 
