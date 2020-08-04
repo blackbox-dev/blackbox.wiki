@@ -1,4 +1,3 @@
-# Database Synchronization
 ![](https://user-images.githubusercontent.com/11602906/83927617-beb54700-a78d-11ea-9b24-dc3d2986d8e3.jpeg)
 
 To sync both InfluxDB instances, [telegraf](https://www.influxdata.com/time-series-platform/telegraf/) is being used. Telegraf is a plugin-driven server agent for collecting and sending metrics and events from databases, systems, and IoT sensors. Telegraf needs to be run with a config file. Within the config file one can use a variety of input and output plugins to tell telegraf where to get its data from and where to send the corresponding data to. The config file used to sync both InfluxDB instances is the following:
