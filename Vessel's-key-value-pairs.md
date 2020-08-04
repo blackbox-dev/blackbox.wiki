@@ -1,4 +1,3 @@
-# Signalk vessel's database key value pairs
 Following is a list of values that are stored within the signalk's database, vessels measurement.
 * `environment.depth.belowTransducer`
 * `environment.water.temperature`
