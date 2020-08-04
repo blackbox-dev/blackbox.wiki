@@ -1,4 +1,4 @@
-The Timer is implemented in the Artemis server as n handler. It consumes messages with a key/path which contains `navigation.datetime` or `timer`.  The main aspect of the timer are the *Conditions*. They can be defined to do an action when the timer reaches a specific value.
+The Timer is implemented in the Artemis server as an handler. It consumes messages with a key/path which contains `navigation.datetime` or `timer`.  The main aspect of the timer are the *Conditions*. They can be defined to do an action when the timer reaches a specific value.
 
 The Timer makes use of the messages with `navigation.datetime` which are mainly used for the system clock in Artemis. They are sent every second from *TimeUpdater.java*.
 
