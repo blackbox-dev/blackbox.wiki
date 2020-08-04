@@ -1,4 +1,4 @@
-## LogBook Data Model Specification
+
 
 For each event, the following list of values (if available) will be stored into the `logbook` database. If one is navigating through waters without a connection to the server, all of the listed values below are not going to be available, then only the values such as `time`, `position`, `CoG` and `SoG` which can be retrieved from a smart phone will be stored. _This functionality has not been implemented and would need to be realized within the frontend_. Important values from the server to be persisted to the logbook are:
 
