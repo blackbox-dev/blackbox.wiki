@@ -1,4 +1,3 @@
-# LogbookDbService
 The `LogbookDbService` handels writing data to and retrieving data from the influx logbook database. Alongside the `signalk` database which includes the measurements `config`, `resources`, `sources` and `vessels`, a database called `logbook` is created. Logbook only has one measurement called `event`. Within its Consturctor, `LogbookDbService` connects itself to the influx database and sets its database to `logbook`. See below:
 ```java
 public LogbookDbService() {
