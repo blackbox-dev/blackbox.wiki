@@ -1,8 +1,7 @@
 # LogbookApiService
 
 `LogbookApiService` provides an Interface insert and retrieve points from the logbook database. There are three endpoints available:
-* `POST` `/logbook/event` which receives a request to create a new logbook entry.
- 
+* `POST` `/logbook/event` which receives a request to create a new logbook entry. A new entry will be made with the `eventType` specified in message at the specified `timestamp`.
 ```JSON
 {
    "value":{
@@ -11,7 +10,7 @@
    }
 }
 ```
-* `GET` `/logbook/event/getMeasurements` which receives a request to retrieve logbook points within a specified time interval. A response is returned with the points in JSON format. A fromTime and toTime are needed to specify the interval. Example `2020-08-01T00:00:00.067Z` - `2020-08-04T21:26:25.407Z`.
+* `GET` `/logbook/event/getMeasurements` which receives a request to retrieve logbook points within a specified time interval. A response is returned with the points in JSON format. A `fromTime` and `toTime` are needed to specify the interval. Example `2020-08-01T00:00:00.067Z` - `2020-08-04T21:26:25.407Z`.
 `https://34.107.1.234:8443/logbook/event/getMeasurements?fromTime=2020-08-01T00%3A00%3A00.067Z&toTime=2020-08-04T21%3A26%3A25.407Z`
 ```json
 [
