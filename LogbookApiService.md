@@ -1,4 +1,3 @@
-# LogbookApiService
 
 `LogbookApiService` provides an Interface insert and retrieve points from the logbook database. There are three endpoints available:
 * `POST` `/logbook/event` which receives a request to create a new logbook entry. A new entry will be made with the `eventType` specified in message at the specified `timestamp`.
