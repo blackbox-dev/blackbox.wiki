@@ -1,5 +1,7 @@
 # Overview
 
+**NB:** _all information stated on this page is not 100% accurate as during the time of its writing the constellation of the project was different. Most of the information however has been left unchanged to show the main thoughts of the project within its early stages_.
+
 The main idea of the `blackbox` project is to have something like a blackbox in the airplane. The goal is to log all significant events and display it like a paper logbook (not from the design point of view but from the principle point of view). However, not all events such as `reefing the sail` can be added automatically. This event has to be added "manually" and decorated with further information from the system like the `current time`, `location`, etc. If for example no internet connection is currently available and or the local `signalK server` isn't working the data e.g. reefing the sail should be stored locally on the client and synced when the connection and or server are back online.
 
 # Actors
@@ -82,7 +84,3 @@ The following list of information will be recorded in the logbook table:
 | Fuel consumption | ✅ | ✅ | ✅ | ✅ |  ✅ | ✅ | ✅ | ✅ | ✅ |
 
 For recurring logging all data above is used.
-
-# Synchronization conflicts
-~~In the case that two users edit the same entry at the same time and propagate their changes to the server, the server will choose the entry with the 'newer' timestamp. The other entry will be stored in a 'conflict' file for further review by the user(s). Only the changes made to the 'edited' field by the users could be different and cause conflicts.~~
-
