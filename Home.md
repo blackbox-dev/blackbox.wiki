@@ -7,4 +7,4 @@ This Wiki describes the work that has been done within the `blackbox` team proje
 * [An overview of the logbook database service](https://github.com/blackbox-dev/blackbox/wiki/LogbookDbService)
 * [Database synchronization between Raspberry Pi and Cloud Server](https://github.com/blackbox-dev/blackbox/wiki/Database-Synchronization)
 * [A description of the implemented timer handler](https://github.com/blackbox-dev/blackbox/wiki/Timer)
-* [Docker setup](https://github.com/blackbox-dev/blackbox/wiki/Docker)
+* [The installation process](https://github.com/blackbox-dev/blackbox/wiki/Installation)
