@@ -9,4 +9,5 @@ The project started off with 4 master computer science students (now currently 3
 * [An overview of the logbook database service](https://github.com/blackbox-dev/blackbox/wiki/LogbookDbService)
 * [Database synchronization between Raspberry Pi and Cloud Server](https://github.com/blackbox-dev/blackbox/wiki/Database-Synchronization)
 * [A description of the implemented timer handler](https://github.com/blackbox-dev/blackbox/wiki/Timer)
+* [Alarms and Notifications](https://github.com/blackbox-dev/blackbox/wiki/Alarms-and-Notifications)
 * [The installation process](https://github.com/blackbox-dev/blackbox/wiki/Installation)
