@@ -1,4 +1,4 @@
-# Logbook Handlers
+
 The purpose of the `Handler` would be to consume all messages of interest and to persist them to the logbook time series database. To use a self implemented Handler, one would first need to add it to the list of handlers (see `ArtemisServer.startKvHandlers()`).
 
 Within the Handler, the `initSession()` within the Constructor() is of great importance. The `initSession()` allows the filtering of important messages with the `filter` parameter.
