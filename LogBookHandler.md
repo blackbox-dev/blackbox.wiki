@@ -6,12 +6,11 @@ Within the Handler, the `initSession()` within the Constructor() is of great imp
 initSession(String filter)
 initSession(String filter, String queue, RoutingType route)
 ```
-The method can be called solely with the `filter` parameter or with all three parameters `filter`, `queue` and `route`. **TODO:** *describe the three, add examples of filters*. Calling the `initSession(null)` will initiate the Handler to listen to/capture all incoming messages. 
+The method can be called solely with the `filter` parameter or with all three parameters `filter`, `queue` and `route`. Calling the `initSession(null)` will initiate the Handler to listen to/capture all incoming messages. 
 
-When a message of interest enters the system, the `consume(message)` of the Handler is called. The incoming messages have the format as described within the [data model specification](https://signalk.org/specification/1.3.0/doc/data_model.html). **TODO:** *show examples of messages*
-The message is then broken down into its values...
+When a message of interest enters the system, the `consume(message)` of the Handler is called. The incoming messages have the format as described within the [data model specification](https://signalk.org/specification/1.3.0/doc/data_model.html). 
 
-Two Handlers are of importance: (names can be negotiated :smiley:)
+Two Handlers are of importance:
 * **[LogbookAutoHandler](#LogbookAutoHandler)**
 * **[LogbookEventHandler](#LogbookEventHandler)**
 
@@ -39,12 +38,17 @@ initSession(
 to signal the `LogbookDbService` that the user has triggered an event and it is time to make an entry. An event message looks like the following:
 ```json
 {
-   "value": {
-      "message": "grounding",
-      "timestamp":"2020-05-22T15:19:10.622Z",
+   "value":{
+      "message":"grounding",
+      "timestamp":"2020-06-27T19:01:13.252Z"
    }
 }
 ```
 which in this example creates a `grounding` entry with the specified date and time within the logbook database.
+```shell
+time                     AWA                 AWS                COG                SOG                STW                TWA                 TWS                depth heading            posLat             posLong             type      waterTemp windDirection
+----                     ---                 ---                ---                ---                ---                ---                 ---                ----- -------            ------             -------             ----      --------- -------------
+2020-06-27T19:01:13.252Z 1.2391837691989163  10.494669325316229 2.443460953349976  3.704000938346905  4.228734404612716  1.5997385174085892  9.927062206410197  27.1  2.111848395395336  37.816583333333334 -122.45053333333334 grounding 289.15    4.043199470758565
+```
 
-Please refer to [LogbookDbService](LogbookDbService) to see how the data is persisted.
+Please refer to [LogbookDbService](https://github.com/blackbox-dev/blackbox/wiki/LogbookDbService) to see how the data is persisted.
